@@ -1,0 +1,418 @@
+<title>مفاجأة عيد ميلادك</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700&display=swap">
+<style>
+/* Layout: full-bleed photo opener; a fullscreen story player (one photo at a time, music box score); then a cake to blow out and a closing note. One committed look: plum night, rose and gold. */
+:root{
+  --ink:#1b0f1f; --plum:#2b1733; --plum-2:#3a2045;
+  --rose:#f4a9bb; --gold:#f2cf8f; --cream:#fdeee8; --mute:#cdb2c4;
+  --display:'Aref Ruqaa','Amiri',serif; --body:'Cairo','Segoe UI',Tahoma,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--ink);color:var(--cream);font-family:var(--body);font-size:16px;line-height:1.7;direction:rtl;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  overflow-x:hidden;
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--ink)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1080px;margin-inline:auto}
+
+/* hero */
+.hero{
+  position:relative;margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));
+  min-height:min(92vh,780px);display:grid;align-items:end;overflow:hidden;isolation:isolate;
+}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 30%;z-index:-2;animation:slow 18s ease-out both}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,var(--ink) 4%,rgba(27,15,31,.78) 38%,rgba(27,15,31,.1) 80%)}
+@keyframes slow{from{transform:scale(1.12)}to{transform:scale(1)}}
+.hero-in{padding:90px max(16px,env(safe-area-inset-right,0px)) 44px max(16px,env(safe-area-inset-left,0px));max-width:1080px;margin-inline:auto;width:100%}
+.kicker{font-size:.95rem;letter-spacing:.08em;color:var(--gold);font-weight:600;margin:0 0 6px}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(2.6rem,9vw,5.6rem);line-height:1.25;margin:0;text-wrap:balance}
+h1 span{color:var(--rose)}
+.lead{max-width:34ch;color:var(--mute);margin:12px 0 26px;font-size:1.05rem}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;background:var(--rose);color:var(--ink);border:0;border-radius:999px;
+  padding:13px 26px;font-weight:700;font-size:1.05rem;box-shadow:0 10px 30px -8px rgba(244,169,187,.6);transition:transform .2s
+}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--cream);border:1.5px solid var(--mute);box-shadow:none}
+.btn svg{width:20px;height:20px}
+.note{font-size:.85rem;color:var(--mute);margin:12px 0 0}
+
+section{padding-block:72px}
+.head h2{font-family:var(--display);font-size:clamp(2rem,6vw,3.2rem);margin:0;line-height:1.3;color:var(--gold)}
+.head p{margin:4px 0 0;color:var(--mute);max-width:46ch}
+
+/* story player */
+.story{position:fixed;inset:0;z-index:100;background:var(--ink);overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.story[hidden]{display:none}
+.bg{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(38px) brightness(.5) saturate(1.3);transition:background-image .6s;transform:scale(1.1)}
+.frame{
+  position:absolute;inset:calc(env(safe-area-inset-top,0px) + 58px) max(18px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 128px) max(18px,env(safe-area-inset-left,0px));
+  display:flex;align-items:center;justify-content:center;
+}
+.frame img{
+  max-width:100%;max-height:100%;object-fit:contain;border-radius:14px;border:6px solid var(--cream);
+  box-shadow:0 30px 70px -10px rgba(0,0,0,.75);
+  animation:enter .9s cubic-bezier(.2,.8,.2,1) both, drift 6s ease-out .2s both;
+}
+@keyframes enter{from{opacity:0;transform:translateY(30px) scale(.92) rotate(-2deg)}to{opacity:1;transform:none}}
+@keyframes drift{from{scale:1}to{scale:1.045}}
+.cap{position:absolute;inset-inline:0;bottom:calc(env(safe-area-inset-bottom,0px) + 32px);text-align:center;padding-inline:24px}
+.cap b{display:block;font-family:var(--display);font-size:clamp(1.7rem,6vw,2.6rem);line-height:1.35;color:var(--gold);text-shadow:0 2px 20px rgba(0,0,0,.6);animation:rise .9s .25s both}
+.cap small:empty{display:none}
+.cap small{display:block;color:var(--cream);opacity:.85;animation:rise .9s .4s both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.bars{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);inset-inline:max(14px,env(safe-area-inset-left,0px));display:flex;gap:4px;direction:rtl}
+.bars i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.28);overflow:hidden}
+.bars i::after{content:"";display:block;height:100%;width:0;background:var(--cream)}
+.bars i.done::after{width:100%}
+.bars i.on::after{width:100%;animation:fill var(--dur,4.8s) linear both}
+.paused .bars i.on::after{animation-play-state:paused}
+@keyframes fill{from{width:0}to{width:100%}}
+.tools{position:absolute;top:calc(env(safe-area-inset-top,0px) + 24px);inset-inline:max(14px,env(safe-area-inset-left,0px));display:flex;justify-content:space-between;pointer-events:none}
+.tools>div{display:flex;gap:8px;pointer-events:auto}
+.round{width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);background:rgba(20,10,24,.45);backdrop-filter:blur(6px);display:grid;place-items:center;flex:none}
+.round svg{width:19px;height:19px;stroke:var(--cream);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.hit{position:absolute;top:90px;bottom:90px;width:34%;background:none;border:0;z-index:2}
+.hit.l{left:0}.hit.r{right:0}
+.petal{position:absolute;top:-30px;width:14px;height:18px;border-radius:70% 0 70% 0;background:var(--rose);opacity:.8;animation:fall linear infinite;pointer-events:none}
+@keyframes fall{to{transform:translate(var(--dx,40px),110vh) rotate(540deg)}}
+
+/* cake */
+.cake-sec{background:linear-gradient(var(--ink),var(--plum) 30%,var(--plum) 70%,var(--ink));margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px))}
+.cake-box{display:grid;gap:36px;align-items:center;justify-items:center;text-align:center}
+@media(min-width:800px){.cake-box{grid-template-columns:1fr 1fr;text-align:right;justify-items:stretch}.cake-box svg{justify-self:center}}
+.cake-box svg{width:min(320px,80vw);height:auto;overflow:visible}
+.flame{transform-origin:50% 100%;animation:flick .9s ease-in-out infinite alternate;transition:opacity .4s,transform .4s}
+.flame:nth-child(2){animation-delay:.2s}.flame:nth-child(3){animation-delay:.45s}
+@keyframes flick{from{transform:scale(1,1) rotate(-3deg)}to{transform:scale(.88,1.1) rotate(3deg)}}
+.out .flame{opacity:0;transform:scale(0)}
+.smoke{opacity:0}
+.out .smoke{animation:smk 2s ease-out forwards}
+@keyframes smk{from{opacity:.7;transform:none}to{opacity:0;transform:translateY(-26px)}}
+.wish{margin-top:22px;padding:18px 20px;border:1.5px dashed var(--gold);border-radius:14px;color:var(--gold);font-family:var(--display);font-size:1.4rem;line-height:1.6}
+.wish[hidden]{display:none}
+
+/* letter */
+.letter{max-width:640px;margin-inline:auto;background:var(--cream);color:var(--ink);padding:38px clamp(22px,5vw,46px);border-radius:4px;
+  box-shadow:0 24px 50px -20px rgba(0,0,0,.8);transform:rotate(-.6deg)}
+.letter h2{font-family:var(--display);font-size:2.2rem;margin:0 0 10px;color:#a8324f;line-height:1.3}
+.letter p{margin:0 0 12px;font-size:1.08rem}
+.sig{font-family:var(--display);font-size:1.6rem;color:#a8324f;margin-top:18px!important}
+.again{text-align:center;margin-top:34px}
+footer{text-align:center;color:var(--mute);padding:20px 0 calc(40px + env(safe-area-inset-bottom,0px));font-size:.9rem}
+
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:120}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.bars i.on::after{width:100%}}
+</style>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<header class="hero">
+  <img src="img/p332.jpg" alt="صاحبتي قاعدة ورا طبقين بيرجر وبطاطس وبتعمل إشارة اللايك">
+  <div class="hero-in">
+    <p class="kicker">مفاجأة صغيرة لعيد ميلادك</p>
+    <h1>كل سنة وإنتي <span id="nm">طيبة</span></h1>
+    <p class="lead">جمعتلك أحلى لحظاتنا، صورة ورا صورة، ومعاها موسيقى.</p>
+    <button class="btn" id="open" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1.5S10 8 12 8zm0 0c2-4 6-4 6-1.5S14 8 12 8z"/></svg>
+      افتحي الهدية
+    </button>
+    <p class="note">ارفعي صوت الموبايل شوية.</p>
+  </div>
+</header>
+
+<div class="story" id="story" hidden role="dialog" aria-modal="true" aria-label="عرض الصور">
+  <div class="bg" id="bg"></div>
+  <div class="frame" id="frame"></div>
+  <div class="cap"><b id="ct"></b><small id="cs"></small></div>
+  <button class="hit l" id="nx" type="button" aria-label="التالية"></button>
+  <button class="hit r" id="pv" type="button" aria-label="السابقة"></button>
+  <div class="bars" id="bars"></div>
+  <div class="tools">
+    <div>
+      <button class="round" id="close" type="button" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div>
+      <button class="round" id="pause" type="button" aria-label="إيقاف مؤقت"><svg viewBox="0 0 24 24" id="pico"><path d="M8 5v14M16 5v14"/></svg></button>
+      <button class="round" id="mute" type="button" aria-label="كتم الموسيقى"><svg viewBox="0 0 24 24" id="mico"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<div class="cake-sec">
+  <section class="wrap">
+    <div class="cake-box" id="cakebox">
+      <div>
+        <div class="head">
+          <h2>اتمني أمنية</h2>
+          <p>اقفلي عينيك، اتمني حاجة حلوة، وبعدين انفخي الشمع.</p>
+        </div>
+        <p style="margin-top:22px"><button class="btn" id="blow" type="button">انفخي الشمع</button></p>
+        <div class="wish" id="wish" hidden>تتحقق كل أمنياتك، وإنتي جنبي دايماً.</div>
+      </div>
+      <svg viewBox="0 0 240 240" role="img" aria-label="تورتة بتلات شمعات">
+        <ellipse cx="120" cy="214" rx="104" ry="14" fill="#000" opacity=".35"/>
+        <rect x="30" y="140" width="180" height="72" rx="10" fill="#f4a9bb"/>
+        <path d="M30 150q15 18 30 0t30 0 30 0 30 0 30 0 30 0v-10H30z" fill="#fdeee8"/>
+        <rect x="56" y="98" width="128" height="46" rx="9" fill="#f2cf8f"/>
+        <path d="M56 108q13 14 26 0t26 0 26 0 26 0 24 0v-10H56z" fill="#fdeee8"/>
+        <g fill="#a8324f"><circle cx="64" cy="180" r="5"/><circle cx="104" cy="190" r="5"/><circle cx="144" cy="180" r="5"/><circle cx="184" cy="190" r="5"/></g>
+        <rect x="82" y="66" width="9" height="34" rx="3" fill="#fdeee8"/><rect x="115" y="60" width="9" height="40" rx="3" fill="#f4a9bb"/><rect x="149" y="66" width="9" height="34" rx="3" fill="#fdeee8"/>
+        <g class="flame"><path d="M86.5 42c6 8 6 14 0 20-6-6-6-12 0-20z" fill="#ffb347"/></g>
+        <g class="flame"><path d="M119.5 36c6 8 6 14 0 20-6-6-6-12 0-20z" fill="#ffb347"/></g>
+        <g class="flame"><path d="M153.5 42c6 8 6 14 0 20-6-6-6-12 0-20z" fill="#ffb347"/></g>
+        <g class="smoke" stroke="#cdb2c4" fill="none" stroke-width="2" stroke-linecap="round"><path d="M86 56q-5-8 0-14"/><path d="M120 50q-5-8 0-14"/><path d="M154 56q-5-8 0-14"/></g>
+      </svg>
+    </div>
+  </section>
+</div>
+
+<main class="wrap">
+  <section>
+    <article class="letter">
+      <h2>إلى صاحبتي</h2>
+      <p>كل صورة فيها ضحكة، وغالباً فيها أكل كمان. شكراً إنك كنتي معايا في المحاضرات، وفي المعمل، وعلى النيل، وفي كل مرة قلنا فيها "خمس دقايق ونمشي" وقعدنا ساعة.</p>
+      <p>أتمنالك سنة فيها كل اللي بتحبيه، وصور أكتر كتير من دي.</p>
+      <p class="sig">كل سنة وإنتي أقرب الناس لقلبي</p>
+    </article>
+    <p class="again"><button class="btn ghost" id="replay" type="button">شغّلي الذكريات تاني</button></p>
+  </section>
+  <footer>اتعملت بحب.</footer>
+</main>
+
+<script>
+/* اكتبي اسمها هنا لو عايزاه في العنوان */
+var FRIEND = "";
+var DATA = [
+  {f:"p328", t:"اليوم الوحيد العدل في الكلية 👀", s:""},
+  {f:"p327", t:"المرة الأولى والأخيرة للخروج مع الدفعة", s:""},
+  {f:"p329", t:"Favorite photo", s:""},
+  {f:"p333", t:"عبث صباحي", s:""},
+  {f:"p324", t:"الصورة الوحيدة اللي شكلنا حلو فيها في أولى", s:""},
+  {f:"p325", t:"أول مرة بالبالطو قبل قرار الإزالة", s:""},
+  {f:"p326", t:"عبث سنة أولى توب", s:""},
+  {f:"p330", t:"كانوا فاكريني أختك الكبيرة 😂", s:""},
+  {f:"p335", t:"أقل مرة بندور على جيبه", s:""},
+  {f:"p331", t:"في انتظار الدودو", s:""},
+  {f:"p332", t:"وأخيراً خلصنا الـCNS", s:""}
+];
+var DUR = 4800;
+var $=function(i){return document.getElementById(i)};
+if(FRIEND){$('nm').textContent=FRIEND}
+var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+DATA.forEach(function(d){var i=new Image();i.src='img/'+d.f+'.jpg'});
+
+/* ---------- confetti ---------- */
+var cv=$('fx'),cx=cv.getContext('2d'),parts=[],run=false;
+function fit(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio}
+fit();addEventListener('resize',fit);
+var cols=['#f4a9bb','#f2cf8f','#fdeee8','#c9506f','#9d7bd8'];
+function burst(n,ox,oy){
+  var s=devicePixelRatio;
+  for(var i=0;i<n;i++){
+    var a=Math.random()*Math.PI*2,v=(4+Math.random()*9)*s;
+    parts.push({x:ox*s,y:oy*s,vx:Math.cos(a)*v,vy:Math.sin(a)*v-6*s,w:(6+Math.random()*7)*s,h:(4+Math.random()*5)*s,
+      r:Math.random()*6,vr:(Math.random()-.5)*.4,c:cols[i%cols.length],life:140+Math.random()*80});
+  }
+  if(!run){run=true;requestAnimationFrame(tick)}
+}
+function tick(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  parts=parts.filter(function(p){return p.life>0&&p.y<cv.height+40});
+  parts.forEach(function(p){
+    p.vy+=.28*devicePixelRatio;p.vx*=.992;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.life--;
+    cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.globalAlpha=Math.min(1,p.life/40);
+    cx.fillRect(-p.w/2,-p.h/2,p.w,p.h);cx.restore();
+  });
+  if(parts.length)requestAnimationFrame(tick);else{run=false;cx.clearRect(0,0,cv.width,cv.height)}
+}
+function party(){
+  if(reduce)return;
+  burst(90,innerWidth*.25,innerHeight*.55);burst(90,innerWidth*.75,innerHeight*.55);
+  setTimeout(function(){burst(80,innerWidth*.5,innerHeight*.35)},250);
+}
+
+/* ---------- music box (synthesized, no audio files) ---------- */
+var AC=null,master=null,muted=false,musicOn=false,nextT=0,timer=null,barIdx=0;
+var BEAT=60/76;
+function mf(m){return 440*Math.pow(2,(m-69)/12)}
+function bell(freq,t,len,vol){
+  var o=AC.createOscillator(),o2=AC.createOscillator(),g=AC.createGain(),g2=AC.createGain();
+  o.type='sine';o.frequency.value=freq;o2.type='triangle';o2.frequency.value=freq*2;g2.gain.value=.22;
+  o2.connect(g2);g2.connect(g);o.connect(g);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+len);
+  g.connect(master);o.start(t);o2.start(t);o.stop(t+len+.05);o2.stop(t+len+.05);
+}
+function soft(freq,t,len,vol,type){
+  var o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.value=freq;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.35);g.gain.linearRampToValueAtTime(0,t+len);
+  o.connect(g);g.connect(master);o.start(t);o.stop(t+len+.05);
+}
+/* original tune: 16 bars in C major, 4/4, looped */
+var CH={C:[48,52,55,60],G:[43,50,55,59],Am:[45,52,57,60],F:[41,48,53,57]};
+var PROG=['C','G','Am','F','C','G','Am','F','Am','F','C','G','Am','F','G','C'];
+var MELB=[
+ [[76,0,1.5],[74,1.5,.5],[72,2,2]],
+ [[74,0,1.5],[71,1.5,.5],[67,2,2]],
+ [[72,0,1],[76,1,1],[81,2,2]],
+ [[79,0,1.5],[77,1.5,.5],[76,2,2]],
+ [[76,0,1],[79,1,1],[76,2,1],[74,3,1]],
+ [[71,0,1],[74,1,1],[79,2,2]],
+ [[81,0,1.5],[79,1.5,.5],[76,2,2]],
+ [[77,0,1],[76,1,1],[72,2,2]],
+ [[76,0,2],[81,2,2]],
+ [[81,0,1.5],[79,1.5,.5],[77,2,2]],
+ [[79,0,2],[76,2,2]],
+ [[74,0,1],[71,1,1],[74,2,2]],
+ [[72,0,1],[76,1,1],[81,2,1],[79,3,1]],
+ [[77,0,2],[76,2,1],[74,3,1]],
+ [[74,0,1],[76,1,1],[74,2,1],[71,3,1]],
+ [[72,0,4]]
+];
+var ARP=[1,2,3,2,1,2,3,2];
+function scheduleBar(t,i){
+  var c=CH[PROG[i]];
+  soft(mf(c[0]-12),t,4*BEAT+.3,.07,'sine');           /* bass */
+  [1,2,3].forEach(function(k){soft(mf(c[k]),t,4*BEAT+.4,.018,'triangle')}); /* pad */
+  ARP.forEach(function(k,j){bell(mf(c[k]),t+j*BEAT/2,1.1,.045)});
+  MELB[i].forEach(function(n){bell(mf(n[0]),t+n[1]*BEAT,Math.max(1.3,n[2]*BEAT*1.6),.15)});
+}
+/* Happy Birthday (traditional tune), 3/4, plays first on every loop */
+var HB=[
+ [[67,0,.75],[67,.75,.25],[69,1,1],[67,2,1]],
+ [[72,0,1],[71,1,2]],
+ [[67,0,.75],[67,.75,.25],[69,1,1],[67,2,1]],
+ [[74,0,1],[72,1,2]],
+ [[67,0,.75],[67,.75,.25],[79,1,1],[76,2,1]],
+ [[72,0,1],[71,1,1],[69,2,1]],
+ [[77,0,.75],[77,.75,.25],[76,1,1],[72,2,1]],
+ [[74,0,1],[72,1,2]]
+];
+var HBC=['C','G','G','C','C','C','F','C'];
+var HBB=60/100;
+function scheduleHB(t,i){
+  var c=CH[HBC[i]];
+  soft(mf(c[0]-12),t,3*HBB+.3,.07,'sine');
+  [1,2,3].forEach(function(k,j){bell(mf(c[k]),t+(j+1)*HBB*.0+j*HBB,1.0,.04)});
+  HB[i].forEach(function(n){bell(mf(n[0]),t+n[1]*HBB,Math.max(1.2,n[2]*HBB*1.8),.17)});
+  return 3*HBB;
+}
+function schedule(){
+  if(!musicOn)return;
+  while(nextT<AC.currentTime+1.5){
+    var k=barIdx%24;
+    if(k<8){nextT+=scheduleHB(nextT,k)}
+    else{scheduleBar(nextT,k-8);nextT+=4*BEAT}
+    barIdx++;
+  }
+  timer=setTimeout(schedule,400);
+}
+function startMusic(){
+  try{
+    if(!AC){
+      AC=new (window.AudioContext||window.webkitAudioContext)();
+      master=AC.createGain();master.gain.value=muted?0:.9;
+      /* soft echo for a roomy music-box sound */
+      var d=AC.createDelay(1),fb=AC.createGain(),wet=AC.createGain();
+      d.delayTime.value=.32;fb.gain.value=.35;wet.gain.value=.35;
+      master.connect(AC.destination);master.connect(d);d.connect(fb);fb.connect(d);d.connect(wet);wet.connect(AC.destination);
+    }
+    if(AC.state==='suspended')AC.resume();
+    if(!musicOn){musicOn=true;barIdx=0;nextT=AC.currentTime+.2;schedule()}
+  }catch(e){}
+}
+function stopMusic(){musicOn=false;clearTimeout(timer);if(AC&&master){master.gain.cancelScheduledValues(AC.currentTime)}}
+function setMute(m){
+  muted=m;if(master)master.gain.value=m?0:.9;
+  $('mico').innerHTML=m?'<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l4 6M21 9l-4 6"/>':'<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/>';
+}
+$('mute').onclick=function(){setMute(!muted)};
+
+/* ---------- story player ---------- */
+var cur=0,tm=null,paused=false,left=DUR,t0=0,st=$('story');
+var bars=$('bars');
+function buildBars(){
+  bars.innerHTML='';DATA.forEach(function(){bars.appendChild(document.createElement('i'))});
+}
+function render(){
+  var d=DATA[cur],src='img/'+d.f+'.jpg';
+  $('frame').innerHTML='<img alt="'+d.t+'" src="'+src+'">';
+  $('bg').style.backgroundImage='url('+src+')';
+  $('ct').textContent=d.t;$('cs').textContent=d.s;
+  [].forEach.call(bars.children,function(b,i){
+    b.className=i<cur?'done':(i===cur?'on':'');
+    if(i===cur){b.style.setProperty('--dur',DUR+'ms');void b.offsetWidth}
+  });
+  /* new cap animation */
+  var c=document.querySelector('.cap');c.innerHTML=c.innerHTML;
+  left=DUR;arm();
+}
+function arm(){
+  clearTimeout(tm);if(paused)return;t0=Date.now();
+  tm=setTimeout(function(){go(cur+1)},left);
+}
+function go(i){
+  if(i>=DATA.length){finish();return}
+  cur=Math.max(0,i);render();
+}
+function setPause(p){
+  if(p===paused)return;paused=p;st.classList.toggle('paused',p);
+  if(p){left-=Date.now()-t0;clearTimeout(tm);$('pico').innerHTML='<path d="M7 4l13 8-13 8z"/>'}
+  else{$('pico').innerHTML='<path d="M8 5v14M16 5v14"/>';arm()}
+}
+function openStory(){
+  buildBars();cur=0;paused=false;st.classList.remove('paused');
+  $('pico').innerHTML='<path d="M8 5v14M16 5v14"/>';
+  st.hidden=false;document.body.style.overflow='hidden';
+  startMusic();render();petals();
+}
+function closeStory(){
+  clearTimeout(tm);st.hidden=true;document.body.style.overflow='';
+  document.querySelectorAll('.petal').forEach(function(p){p.remove()});
+}
+function finish(){
+  closeStory();party();
+  setTimeout(function(){document.querySelector('.cake-sec').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})},500);
+}
+function petals(){
+  if(reduce)return;
+  for(var i=0;i<14;i++){
+    var p=document.createElement('span');p.className='petal';
+    p.style.left=Math.random()*100+'%';p.style.setProperty('--dx',(Math.random()*120-60)+'px');
+    p.style.animationDuration=(7+Math.random()*7)+'s';p.style.animationDelay=(-Math.random()*10)+'s';
+    p.style.opacity=.35+Math.random()*.4;st.appendChild(p);
+  }
+}
+$('open').onclick=function(){party();openStory()};
+$('replay').onclick=openStory;
+$('close').onclick=closeStory;
+$('pause').onclick=function(){setPause(!paused)};
+$('nx').onclick=function(){go(cur+1)};     /* RTL: left side = next */
+$('pv').onclick=function(){go(cur-1)};
+document.addEventListener('keydown',function(e){
+  if(st.hidden)return;
+  if(e.key==='Escape')closeStory();
+  if(e.key==='ArrowLeft')go(cur+1);
+  if(e.key===' '){e.preventDefault();setPause(!paused)}
+  if(e.key==='ArrowRight')go(cur-1);
+});
+document.addEventListener('visibilitychange',function(){if(document.hidden&&!st.hidden)setPause(true)});
+
+/* ---------- cake ---------- */
+var blown=false;
+$('blow').onclick=function(){
+  blown=!blown;
+  $('cakebox').classList.toggle('out',blown);$('wish').hidden=!blown;
+  this.textContent=blown?'ولّعي الشمع تاني':'انفخي الشمع';
+  if(blown){party();startMusic()}
+};
+addEventListener('pointerdown',function(e){
+  if(!st.hidden||e.target.closest('button'))return;if(!reduce)burst(24,e.clientX,e.clientY);
+});
+</script>
